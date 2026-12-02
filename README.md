@@ -1,17 +1,18 @@
-# Build AI Agents and Chatbots with LangGraph
-This is the repository for the LinkedIn Learning course `Build AI Agents and Chatbots with LangGraph`. The full course is available from [LinkedIn Learning][lil-course-url].
+# TechNest Customer Service Chatbot (Agentic AI + LangGraph)
 
-![lil-thumbnail-url]
+A customer service / sales chatbot for a laptop store. A Router agent sends each message to one of 3 specialist agents:
 
-## Course Description
+- **Order Status Agent**: looks up orders from `data/Laptop Orders.csv`
+- **Refund Policy Agent**: answers return/refund questions and checks the 30-day window
+- **Product Suggestion Agent**: recommends laptops by budget from `data/Laptop pricing.csv`
 
-<p>Conversational chatbots are growing in popularity, and nearly every product or service supports one today. Agentic AI provides capabilities that can provide chatbots with higher levels of autonomy and value. In this course, instructor Kumaran Ponnambalam helps you to apply agentic AI to build sophisticated chatbots that can provide the next generation of self-service. Kumaran takes you through the step-by-step process of building a chatbot with agentic capabilities using LangChain and LangGraph, and discusses best practices for building agentic chatbots.</p>
+Conversation memory uses LangGraph `MemorySaver` (tested over 7 turns on one `thread_id`).
+LLM: Google Gemini Flash via the free tier of the Google AI API ($0 to run).
 
-<p>This course is integrated with GitHub Codespaces, an instant cloud developer environment that offers all the functionality of your favorite IDE without the need for any local machine setup. With GitHub Codespaces, you can get hands-on practice from any machine, at any time—all while using a tool that you’ll likely encounter in the workplace. Check out “Setting up GitHub Codespaces" with this course to learn how to get started.</p>
+## Run it
+1. Get a free key at https://aistudio.google.com/apikey
+2. Add it as a Codespaces secret named `GOOGLE_API_KEY` (or copy `.env.example` to `.env`)
+3. `pip install -r requirements.txt`
+4. Open `customer_service_chatbot.ipynb` → Run All
 
-
-[0]: # (Replace these placeholder URLs with actual course URLs)
-
-[lil-course-url]: https://www.linkedin.com/learning/build-ai-agents-and-chatbots-with-langgraph
-[lil-thumbnail-url]: https://media.licdn.com/dms/image/v2/D4D0DAQG43w2UoFGhqA/learning-public-crop_675_1200/B4DZSa0e5nG4Ac-/0/1737764237244?e=2147483647&v=beta&t=UXmQzVGx5Bl45kFaiIPMtIv7FGkn5fR8fMOFwfoTF0k
-
+Built on the starter code: https://github.com/myrah/build-ai-agents-and-chatbots-with-langgraph-2021112 (switched from Azure OpenAI to the Google AI API)
